@@ -1,0 +1,198 @@
+# Docker Compose - Local Development Environment
+# Protocol Parameter Tracker - DevOps Implementation
+
+version: '3.8'
+
+services:
+  # PostgreSQL - Relational Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: protocol-tracker-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: localpass123
+      POSTGRES_DB: protocol_tracker
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - protocol-network
+
+  # MongoDB - Time-Series Data
+  mongodb:
+    image: mongo:7
+    container_name: protocol-tracker-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: localpass123
+      MONGO_INITDB_DATABASE: protocol_tracker
+    ports:
+      - "27018:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - protocol-network
+
+  # Redis - Caching
+  redis:
+    image: redis:7-alpine
+    container_name: protocol-tracker-redis
+    command: redis-server --appendonly yes --requirepass localpass123
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - protocol-network
+
+  # API Service (Mock - since we don't have the full code yet)
+  # Uncomment when you have the actual API code
+  # api:
+  #   build:
+  #     context: ./services/api
+  #     dockerfile: Dockerfile
+  #   container_name: protocol-tracker-api
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     NODE_ENV: development
+  #     POSTGRES_HOST: postgres
+  #     POSTGRES_PORT: 5432
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: localpass123
+  #     POSTGRES_DB: protocol_tracker
+  #     MONGO_URI: mongodb://admin:localpass123@mongodb:27017
+  #     REDIS_HOST: redis
+  #     REDIS_PORT: 6379
+  #     REDIS_PASSWORD: localpass123
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #     mongodb:
+  #       condition: service_healthy
+  #     redis:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./services/api/src:/app/src
+  #   command: npm run dev
+  #   networks:
+  #     - protocol-network
+
+  # Data Fetcher Service (Mock)
+  # Uncomment when you have the actual code
+  # data-fetcher:
+  #   build:
+  #     context: ./services/data-fetcher
+  #     dockerfile: Dockerfile
+  #   container_name: protocol-tracker-fetcher
+  #   environment:
+  #     NODE_ENV: development
+  #     MONGO_URI: mongodb://admin:localpass123@mongodb:27017
+  #     ETH_RPC_URL: ${ETH_RPC_URL}
+  #     ARB_RPC_URL: ${ARB_RPC_URL}
+  #     AVAX_RPC_URL: ${AVAX_RPC_URL}
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_healthy
+  #   volumes:
+  #     - ./services/data-fetcher/src:/app/src
+  #   networks:
+  #     - protocol-network
+
+  # Prometheus - Metrics Collection
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: protocol-tracker-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+      - '--web.console.templates=/usr/share/prometheus/consoles'
+    networks:
+      - protocol-network
+
+  # Grafana - Visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: protocol-tracker-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_INSTALL_PLUGINS: grafana-clock-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    networks:
+      - protocol-network
+
+  # pgAdmin - PostgreSQL Management (Optional)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: protocol-tracker-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    networks:
+      - protocol-network
+
+  # Mongo Express - MongoDB Management (Optional)
+  mongo-express:
+    image: mongo-express:latest
+    container_name: protocol-tracker-mongo-express
+    environment:
+      ME_CONFIG_MONGODB_ADMINUSERNAME: admin
+      ME_CONFIG_MONGODB_ADMINPASSWORD: localpass123
+      ME_CONFIG_MONGODB_URL: mongodb://admin:localpass123@mongodb:27017/
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mongodb
+    networks:
+      - protocol-network
+
+volumes:
+  postgres_data:
+    driver: local
+  mongo_data:
+    driver: local
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  protocol-network:
+    driver: bridge

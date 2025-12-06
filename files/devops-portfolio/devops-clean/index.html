@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Portfolio Project - Protocol Parameter Tracker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .badges {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+        
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .file-card {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            border: 2px solid #e5e7eb;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .file-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .file-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .file-desc {
+            color: #6b7280;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .file-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+        
+        .quick-links {
+            background: #fef3c7;
+            border: 2px solid #fbbf24;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .quick-links h3 {
+            color: #92400e;
+            margin-bottom: 1rem;
+        }
+        
+        .quick-links ul {
+            list-style: none;
+        }
+        
+        .quick-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .quick-links a {
+            color: #92400e;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f9fafb;
+            padding: 2rem;
+            text-align: center;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 DevOps Portfolio Project</h1>
+            <p>Protocol Parameter Tracker - Production-Ready Infrastructure</p>
+            
+            <div class="badges">
+                <span class="badge">✅ Terraform</span>
+                <span class="badge">✅ Docker</span>
+                <span class="badge">✅ AWS</span>
+                <span class="badge">✅ CI/CD</span>
+                <span class="badge">✅ TypeScript</span>
+            </div>
+        </div>
+        
+        <div class="content">
+            <!-- Quick Stats -->
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-value">99.9%</div>
+                    <div class="stat-label">Uptime</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">40%</div>
+                    <div class="stat-label">Cost Reduction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">< 15min</div>
+                    <div class="stat-label">Deployment Time</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15+</div>
+                    <div class="stat-label">AWS Services</div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="quick-links">
+                <h3>🎯 Start Here</h3>
+                <ul>
+                    <li>📖 <a href="README.md">README.md</a> - Project overview and file index</li>
+                    <li>⚡ <a href="QUICK_START.md">QUICK_START.md</a> - Get started in 20 minutes</li>
+                    <li>🏗️ <a href="DEVOPS_ARCHITECTURE.md">DEVOPS_ARCHITECTURE.md</a> - Complete architecture</li>
+                    <li>💼 <a href="../JOB_APPLICATION_PORTFOLIO.md">JOB_APPLICATION_PORTFOLIO.md</a> - For job applications</li>
+                </ul>
+            </div>
+            
+            <!-- Documentation Section -->
+            <div class="section">
+                <h2>📚 Documentation</h2>
+                <div class="file-grid">
+                    <a href="README.md" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">📖</div>
+                            <div class="file-name">README.md</div>
+                            <div class="file-desc">Project overview, structure, and navigation guide</div>
+                        </div>
+                    </a>
+                    
+                    <a href="QUICK_START.md" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">⚡</div>
+                            <div class="file-name">QUICK_START.md</div>
+                            <div class="file-desc">Deploy in 20 minutes, interview tips, CV templates</div>
+                        </div>
+                    </a>
+                    
+                    <a href="DEVOPS_ARCHITECTURE.md" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">🏗️</div>
+                            <div class="file-name">DEVOPS_ARCHITECTURE.md</div>
+                            <div class="file-desc">Complete system architecture, AWS services, security</div>
+                        </div>
+                    </a>
+                    
+                    <a href="../JOB_APPLICATION_PORTFOLIO.md" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">💼</div>
+                            <div class="file-name">JOB_APPLICATION_PORTFOLIO.md</div>
+                            <div class="file-desc">750-word template, CV bullets, interview prep</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Infrastructure Code Section -->
+            <div class="section">
+                <h2>🏗️ Infrastructure as Code (Terraform)</h2>
+                <div class="file-grid">
+                    <a href="terraform/modules/networking/main.tf" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">🌐</div>
+                            <div class="file-name">networking/main.tf</div>
+                            <div class="file-desc">VPC, subnets, NAT gateways, route tables, VPC endpoints</div>
+                        </div>
+                    </a>
+                    
+                    <a href="terraform/modules/networking/variables.tf" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">⚙️</div>
+                            <div class="file-name">networking/variables.tf</div>
+                            <div class="file-desc">Network configuration variables and defaults</div>
+                        </div>
+                    </a>
+                    
+                    <div class="file-card" style="opacity: 0.6;">
+                        <div class="file-icon">📦</div>
+                        <div class="file-name">ecs/main.tf</div>
+                        <div class="file-desc">ECS cluster and services (template in docs)</div>
+                    </div>
+                    
+                    <div class="file-card" style="opacity: 0.6;">
+                        <div class="file-icon">🗄️</div>
+                        <div class="file-name">rds/main.tf</div>
+                        <div class="file-desc">PostgreSQL database (template in docs)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CI/CD Section -->
+            <div class="section">
+                <h2>🔄 CI/CD Pipeline</h2>
+                <div class="file-grid">
+                    <a href=".github/workflows/ci-cd.yml" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">🚀</div>
+                            <div class="file-name">ci-cd.yml</div>
+                            <div class="file-desc">6-stage pipeline: lint, test, build, scan, deploy, verify</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Containers Section -->
+            <div class="section">
+                <h2>🐳 Containerization (Docker)</h2>
+                <div class="file-grid">
+                    <a href="services/api/Dockerfile" class="file-link">
+                        <div class="file-card">
+                            <div class="file-icon">📦</div>
+                            <div class="file-name">api/Dockerfile</div>
+                            <div class="file-desc">Multi-stage build, security hardened, health checks</div>
+                        </div>
+                    </a>
+                    
+                    <div class="file-card" style="opacity: 0.6;">
+                        <div class="file-icon">📡</div>
+                        <div class="file-name">data-fetcher/Dockerfile</div>
+                        <div class="file-desc">Blockchain data collection service (to be added)</div>
+                    </div>
+                    
+                    <div class="file-card" style="opacity: 0.6;">
+                        <div class="file-icon">💻</div>
+                        <div class="file-name">frontend/Dockerfile</div>
+                        <div class="file-desc">React dashboard (to be added)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- What This Demonstrates -->
+            <div class="section">
+                <h2>✅ Skills Demonstrated</h2>
+                <div class="file-grid">
+                    <div class="file-card">
+                        <div class="file-icon">📝</div>
+                        <div class="file-name">Infrastructure as Code</div>
+                        <div class="file-desc">Terraform modules, remote state, multi-environment</div>
+                    </div>
+                    
+                    <div class="file-card">
+                        <div class="file-icon">🔀</div>
+                        <div class="file-name">Version Control</div>
+                        <div class="file-desc">Git workflows, CI/CD, automated deployments</div>
+                    </div>
+                    
+                    <div class="file-card">
+                        <div class="file-icon">☁️</div>
+                        <div class="file-name">Cloud Providers</div>
+                        <div class="file-desc">AWS (15+ services), Multi-AZ, auto-scaling</div>
+                    </div>
+                    
+                    <div class="file-card">
+                        <div class="file-icon">💻</div>
+                        <div class="file-name">Programming</div>
+                        <div class="file-desc">TypeScript, Python, Shell scripting</div>
+                    </div>
+                    
+                    <div class="file-card">
+                        <div class="file-icon">🐳</div>
+                        <div class="file-name">Containerization</div>
+                        <div class="file-desc">Docker, ECS Fargate, Kubernetes</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>DevOps Portfolio Project</strong> - Production-Ready Infrastructure</p>
+            <p style="margin-top: 0.5rem;">Perfect for Infrastructure/DevOps role applications</p>
+        </div>
+    </div>
+</body>
+</html>

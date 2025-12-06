@@ -1,0 +1,53 @@
+# Prometheus Configuration
+# Scrapes metrics from services
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'protocol-tracker'
+    environment: 'development'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus itself
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # API Service (when enabled)
+  # - job_name: 'api'
+  #   static_configs:
+  #     - targets: ['api:3000']
+  #   metrics_path: /metrics
+
+  # Data Fetcher Service (when enabled)
+  # - job_name: 'data-fetcher'
+  #   static_configs:
+  #     - targets: ['data-fetcher:9090']
+  #   metrics_path: /metrics
+
+  # PostgreSQL Exporter (optional)
+  # - job_name: 'postgres'
+  #   static_configs:
+  #     - targets: ['postgres-exporter:9187']
+
+  # MongoDB Exporter (optional)
+  # - job_name: 'mongodb'
+  #   static_configs:
+  #     - targets: ['mongodb-exporter:9216']
+
+  # Redis Exporter (optional)
+  # - job_name: 'redis'
+  #   static_configs:
+  #     - targets: ['redis-exporter:9121']
+
+# Alerting configuration (optional)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['alertmanager:9093']
+
+# Rule files (optional)
+# rule_files:
+#   - '/etc/prometheus/alerts/*.yml'
